@@ -1,6 +1,4 @@
-# Sketch2Spec CAD
-
-> This is the **CAD-style variant** of Sketch2Spec. The classic version lives in the `sketch2spec` folder and is unchanged; both read the same saved projects, so you can switch between them.
+# Sketch2Spec
 
 **Sketch2Spec** turns a quick sketch of windows and doors into a structured **technical specification / RFQ brief**: drawings, a segment table and a black-and-white PDF. Systems, glass, hardware and finishes are editable lists (aluminium, PVC and timber), so it is not tied to one manufacturer. The starter lists use terminology and example systems from aluminium window and door practice; check and edit them for your market.
 
@@ -58,14 +56,33 @@ The last part of a split takes the remainder when `W` or `H` changes. The chains
 - **☰ Menu** (top right) holds the rarely used screens: *Project settings*, *Library & templates*, *Save project to file*, *Open project from file* and *Help*. The bottom sheet now has only Selection, Position, Add-ons and Summary.
 - **One select mode:** there are no separate Structure / Infill modes any more. Tap a segment to select it; tap inside the selected segment again to select its glass (infill cell).
 
-### 3c. CAD-style tools (this variant)
-- **Dark drawing area** with thin light lines, a **crosshair** that follows the mouse, and a **status bar** under the drawing with live `X / Y` coordinates (mm from the frame's top-left corner), the zoom level and three toggles:
+### 3c. Precision tools
+- **Drawing area** with a dark background, thin light lines, a **crosshair** that follows the mouse, and a **status bar** under the drawing with live `X / Y` coordinates (mm from the frame's top-left corner), the zoom level and three toggles:
   - **GRID** - a grid in the drawing (spacing adapts to the zoom).
   - **SNAP** - bars you drag snap to 10 mm steps and to the axes of other bars or the middle of their cell (snap off = 1 mm).
   - **ORTHO** - the *Cut* tool's line is locked to 0° / 45° / 90°.
 - **Grips:** select a bar and drag the blue square on it. The dimension chains update live; every other bar keeps its position. One drag is one undo step.
 - **Arrow keys** nudge the selected bar by 10 mm (Shift = 1 mm).
 - The PDF is unchanged (black and white, no grid, no grips).
+
+### 3d. Markup: labels and custom elements
+Switch to **🖍 Markup** to annotate the drawing. Everything stays on the position (saved, undoable, included in templates and the PDF).
+
+| Tool | How |
+|---|---|
+| **T Text** | tap where the label goes, type, press Enter |
+| **↗ Note** | drag from the thing you point at to where the text should go, then type (arrow + label) |
+| **╱ Line**, **➜ Arrow** | drag (ORTHO locks the angle to 0° / 45° / 90°) |
+| **▭ Box**, **◯ Circle** | drag diagonally |
+| **✎ Pen** | draw freely |
+
+A second row sets the colour (five presets), dashed lines and the text size for new items. Positions are snapped to 10 mm when SNAP is on.
+
+To change something, go back to **✋ Select** and tap it (tap the outline of a box or circle). Then:
+- drag it to move; drag the blue squares to resize (lines, arrows, notes, boxes, circles);
+- use the small toolbar or the Selection tab: edit the text, change colour, dashed, text size, or delete (Delete key on a keyboard).
+
+Markup is anchored in millimetres on the drawing, so it zooms with it, but it does not follow the structure if you resize a position. In the black-and-white PDF it prints in black.
 
 ### 3b. Fast editing on the drawing
 - **Type sizes directly:** in Select mode, tap any number on the dimension lines (a segment size on the chain, or the overall `W` / `H`), type the new value and press Enter. Only that boundary moves: editing a part moves the bar on its right (the last part moves the bar on its left), every other bar keeps its position, and bars that line up on the same axis move together. Each part needs at least 100 mm; otherwise a message explains why nothing changed.
