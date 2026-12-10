@@ -19,7 +19,7 @@
 | **Position** | One item in the quote (`POS-01`, `POS-02`, …): an outer frame `W × H`, a quantity, and the structure inside it. |
 | **Segment** | A rectangular cell inside a position (`S1`, `S2`, …). Each segment has a type (window, door, sliding, …). |
 | **Bar** | A mullion or transom between two segments. |
-| **Infill** | What fills a segment's glass area: glass, solid panel or cathedral glass, optionally divided by muntin bars. |
+| **Infill** | What fills a segment's glass area: glass or a solid panel, optionally divided by muntin bars. A glass cell can have its own glass type from the library (for example a cathedral / ornamental unit); otherwise it uses the segment's or the project's glass. |
 | **Add-on profile** | A profile attached to an outer edge: extension, corner profile, ventilation (INV), roller shutter box with guides, sill. |
 
 A position starts as a **blank slate**. You draw (or type) the frame, then divide it into segments and set each one.
@@ -46,7 +46,7 @@ A new frame is a single standard tilt-and-turn window. Then:
   - Segment: pick the type, hinge side, leaves, direction, opening, lock, handle, threshold, glass override, other hardware. Split it equally or at a size.
   - Bar: type the size of the first part, or remove the bar (merges the neighbours).
 - **Quick split:** the **┃ Split** and **━ Split** buttons halve the selected segment.
-- **Infill (tap inside a selected segment again):** tap a glass cell to change its fill (glass / panel / cathedral) or divide it with a muntin bar or a plain divider.
+- **Infill (tap inside a selected segment again):** tap a glass cell to switch it between glass and solid panel, pick a glass type for that cell, or divide it with a muntin bar or a plain divider. Glass types whose name contains "cathedral", "ornament", "satin" or "frost" are drawn with a textured pattern.
 
 The last part of a split takes the remainder when `W` or `H` changes. The chains along the drawing show bar-axis spacing; the segment table shows clear sizes.
 
@@ -86,7 +86,7 @@ Markup is anchored in millimetres on the drawing, so it zooms with it, but it do
 
 ### 3b. Fast editing on the drawing
 - **Type sizes directly:** in Select mode, tap any number on the dimension lines (a segment size on the chain, or the overall `W` / `H`), type the new value and press Enter. Only that boundary moves: editing a part moves the bar on its right (the last part moves the bar on its left), every other bar keeps its position, and bars that line up on the same axis move together. Each part needs at least 100 mm; otherwise a message explains why nothing changed.
-- **Quick toolbar:** selecting a segment shows a small toolbar next to it with the type (T&T, Turn, Fixed, Door, Slide, L&S, Fold), a hinge-side flip, Copy / Paste and the two split buttons. Selecting a bar offers *Remove bar*; a selected glass cell offers Glass / Panel / Cathedral. Most changes no longer need the bottom sheet, and selecting no longer forces it open.
+- **Quick toolbar:** selecting a segment shows a small toolbar next to it with the type (T&T, Turn, Fixed, Door, Slide, L&S, Fold), a hinge-side flip, Copy / Paste and the two split buttons. Selecting a bar offers *Remove bar*; a selected glass cell offers Glass / Panel. Most changes no longer need the bottom sheet, and selecting no longer forces it open.
 
 ### 4. Two drawing modes
 Switch to **✏️ Sketch**. A second row chooses the mode:
